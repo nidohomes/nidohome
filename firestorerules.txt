@@ -1,0 +1,23 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{db}/documents {
+    // El código nido es el nombre del documento. Nadie puede pedir la lista de nidos.
+    match /nidos/{nido} {
+      allow get: if request.auth != null;
+      // Cuando hayáis creado vuestro nido, cambia esta línea por:  allow create: if false;
+      allow create: if request.auth != null
+        && nido.matches('[A-HJ-NP-Z2-9]{12}')
+        && request.resource.data.keys().hasOnly(['creado']);
+
+      match /{col}/{doc} {
+        allow read, delete: if request.auth != null;
+        allow create, update: if request.auth != null
+          && exists(/databases/$(db)/documents/nidos/$(nido))
+          && col in ['aparatos','plantas','recetas','escenas','comidas','ajustes','tareas','hechos','citas','despensa','compra','fotos']
+          && request.resource.data.keys().hasOnly(['j','t'])
+          && request.resource.data.j is string
+          && request.resource.data.j.size() < 450000;
+      }
+    }
+  }
+}
