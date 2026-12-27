@@ -1,9 +1,8 @@
-// Sustituye TODO este bloque por el que te da Firebase
-// (Configuración del proyecto > Tus apps > Configuración del SDK > Configuración).
-// Estos valores identifican el proyecto, no son una contraseña: lo que protege los datos son las reglas.
 const firebaseConfig = {
-  apiKey: "PEGA_AQUI",
-  authDomain: "PEGA_AQUI",
-  projectId: "PEGA_AQUI",
-  appId: "PEGA_AQUI"
+  apiKey: "AIzaSyDaI8uomvNJFgmJC2tB2_WTE8HedyFCBAw",
+  authDomain: "nido-65181.firebaseapp.com",
+  projectId: "nido-65181",
+  storageBucket: "nido-65181.firebasestorage.app",
+  messagingSenderId: "446259013645",
+  appId: "1:446259013645:web:987aca22867130c8680d44"
 };
